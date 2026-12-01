@@ -320,11 +320,11 @@ a { color: inherit; text-decoration: none; }
 }
 .game-tag.discount { background: #4c6b22; color: #beee35; font-size: 13px; }
 
-.game-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 15px; }
-.game-info h3 { margin: 0 0 7px; font-size: 17px; }
-.game-info p { min-height: 30px; margin: 0 0 14px; color: var(--muted); font-size: 12px; }
-.game-info strong { color: #dbeefa; }
-.game-info del { margin-left: 5px; color: #7f8d99; font-size: 12px; }
+.game-info {  padding: 15px; }
+.game-info h3 { font-size: 17px; }
+.game-info p {  font-size: 12px; }
+.game-info strong {  }
+.game-info del {  font-size: 12px; }
 .add-to-cart {
     margin-top: 14px;
     padding: 9px 13px;

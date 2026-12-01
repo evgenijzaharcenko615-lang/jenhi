@@ -1,23 +1,428 @@
 <!doctype html>
-<html lang="en">
+<html lang="uk">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Steam — крамниця</title>
         <link rel="stylesheet" href="index.css" />
-        <script src="index.js"></script>
-        <title>Steam Store</title>
+        <script src="script.js" defer></script>
     </head>
     <body>
-        <header>
-            <a href="index.html" target="_blank">
-                <img src="images/Steam-Logo-2002-presente-removebg-preview.png" width="150px" />
-            </a>
-            <div class="header">
-                <button class="btn-btn-secondary">КРАМНИЦЯ</button>
-                <button class="btn-btn-success">СПІЛЬНОТА</button>
-                <button class="btn-btn-info">Інформація</button>
-                <button class="btn-btn-support">ПІДТРИМКА</button>
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="brand" href="index.html"
+                    ><img src="images/Steam-Logo-2002-presente-removebg-preview.png" alt="Steam"
+                /></a>
+                <nav class="main-nav">
+                    <a class="active" href="store.html">КРАМНИЦЯ</a>
+                    <a href="community.html">СПІЛЬНОТА</a>
+                    <a href="about.html">ПРО STEAM</a>
+                    <a href="support.html">ПІДТРИМКА</a>
+                </nav>
+                <div class="header-actions">
+                    <a class="install-btn" href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Завантажити Steam</a>
+                    <button
+                        class="cart-link"
+                        id="open-cart"
+                        type="button"
+                        aria-label="Відкрити кошик"
+                        aria-controls="cart-dialog"
+                        aria-expanded="false">
+                        Кошик <span id="cart-count">0</span>
+                    </button>
+                    <a href="#">Увійти</a>
+                </div>
             </div>
         </header>
+
+        <nav class="store-nav">
+            <div class="store-nav-inner">
+                <a class="active" href="store.html">Магазин</a>
+                <a href="#popular">Новинки</a>
+                <a href="#categories">Категорії</a>
+                <a href="#discounts">Знижки</a>
+                <label class="search-box"
+                    ><input
+                        id="store-search"
+                        type="search"
+                        placeholder="пошук"
+                        aria-label="Пошук ігор" /><span>⌕</span></label
+                >
+            </div>
+        </nav>
+        <p class="search-status" id="search-status" aria-live="polite" hidden></p>
+
+        <main class="store-main">
+            <section class="featured">
+                <div class="featured-copy">
+                    <p class="eyebrow">Гра тижня</p>
+                    <h1>Cyberpunk<br />2077</h1>
+                    <p>
+                        Пориньте у Найт-Сіті — мегаполіс майбутнього, де кожне рішення має значення.
+                    </p>
+                    <strong>₴1 399</strong>
+                    <a class="primary-btn" href="#game-cyberpunk">До гри</a>
+                </div>
+            </section>
+
+            <section class="section" id="popular">
+                <div class="section-heading">
+                    <h2>Популярні ігри</h2>
+                    <div class="slider-controls">
+                        <button aria-label="Попередня сторінка">‹</button
+                        ><button aria-label="Наступна сторінка">›</button>
+                    </div>
+                </div>
+                <div class="game-grid catalog-grid">
+                    <article
+                        class="game-card"
+                        id="game-cyberpunk"
+                        data-game-id="cyberpunk"
+                        data-name="Cyberpunk 2077"
+                        data-price="1399">
+                        <div class="game-cover cover-cyberpunk">
+                            <img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg" alt="Обкладинка Cyberpunk 2077" loading="lazy" />
+                            <span class="game-tag">Хіт</span>
+                        </div>
+                        <div class="game-info">
+                            <h3>Cyberpunk 2077</h3>
+                            <p>RPG, відкритий світ, екшен</p>
+                            <strong>₴1 399</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="witcher3"
+                        data-name="The Witcher 3: Wild Hunt"
+                        data-price="999">
+                        <div class="game-cover cover-witcher"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/292030/header.jpg" alt="Обкладинка The Witcher 3: Wild Hunt" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>The Witcher 3: Wild Hunt</h3>
+                            <p>RPG, пригоди, відкритий світ</p>
+                            <strong>₴999</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="eldenring"
+                        data-name="Elden Ring"
+                        data-price="1799">
+                        <div class="game-cover cover-elden"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg" alt="Обкладинка Elden Ring" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Elden Ring</h3>
+                            <p>RPG, складні ігри, фентезі</p>
+                            <strong>₴1 799</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="rdr2"
+                        data-name="Red Dead Redemption 2"
+                        data-price="1199">
+                        <div class="game-cover cover-rdr2"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg" alt="Обкладинка Red Dead Redemption 2" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Red Dead Redemption 2</h3>
+                            <p>Пригоди, сюжет, відкритий світ</p>
+                            <strong>₴1 199</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="hogwarts"
+                        data-name="Hogwarts Legacy"
+                        data-price="1499">
+                        <div class="game-cover cover-hogwarts"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/990080/header.jpg" alt="Обкладинка Hogwarts Legacy" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Hogwarts Legacy</h3>
+                            <p>Пригоди, магія, RPG</p>
+                            <strong>₴1 499</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="baldursgate3"
+                        data-name="Baldur's Gate 3"
+                        data-price="1999">
+                        <div class="game-cover cover-baldurs"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg" alt="Обкладинка Baldur's Gate 3" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Baldur's Gate 3</h3>
+                            <p>RPG, покрокові бої, фентезі</p>
+                            <strong>₴1 999</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="gtav"
+                        data-name="Grand Theft Auto V Enhanced"
+                        data-price="999">
+                        <div class="game-cover cover-gta"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg" alt="Обкладинка Grand Theft Auto V" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Grand Theft Auto V</h3>
+                            <p>Екшен, відкритий світ</p>
+                            <strong>₴999</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="helldivers2"
+                        data-name="HELLDIVERS 2"
+                        data-price="1199">
+                        <div class="game-cover cover-helldivers"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/553850/header.jpg" alt="Обкладинка HELLDIVERS 2" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>HELLDIVERS 2</h3>
+                            <p>Екшен, кооператив, шутер</p>
+                            <strong>₴1 199</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="stardew"
+                        data-name="Stardew Valley"
+                        data-price="299">
+                        <div class="game-cover cover-stardew"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg" alt="Обкладинка Stardew Valley" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Stardew Valley</h3>
+                            <p>Ферма, затишна гра, RPG</p>
+                            <strong>₴299</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article
+                        class="game-card"
+                        data-game-id="forza5"
+                        data-name="Forza Horizon 5"
+                        data-price="1299">
+                        <div class="game-cover cover-forza"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1551360/header.jpg" alt="Обкладинка Forza Horizon 5" loading="lazy" /></div>
+                        <div class="game-info">
+                            <h3>Forza Horizon 5</h3>
+                            <p>Перегони, відкритий світ</p>
+                            <strong>₴1 299</strong
+                            ><button class="add-to-cart" data-add-to-cart>До кошика</button>
+                        </div>
+                    </article>
+                    <article class="game-card" data-game-id="re4" data-name="Resident Evil 4" data-price="1599">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg" alt="Обкладинка Resident Evil 4" loading="lazy" /></div>
+                        <div class="game-info"><h3>Resident Evil 4</h3><p>Жахи, екшен, виживання</p><strong>₴1 599</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="godofwar" data-name="God of War" data-price="1199">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1593500/header.jpg" alt="Обкладинка God of War" loading="lazy" /></div>
+                        <div class="game-info"><h3>God of War</h3><p>Пригоди, екшен, RPG</p><strong>₴1 199</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="sekiro" data-name="Sekiro: Shadows Die Twice" data-price="1299">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/814380/header.jpg" alt="Обкладинка Sekiro: Shadows Die Twice" loading="lazy" /></div>
+                        <div class="game-info"><h3>Sekiro: Shadows Die Twice</h3><p>Екшен, пригоди, складна гра</p><strong>₴1 299</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="terraria" data-name="Terraria" data-price="199">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg" alt="Обкладинка Terraria" loading="lazy" /></div>
+                        <div class="game-info"><h3>Terraria</h3><p>Пісочниця, пригоди, крафтинг</p><strong>₴199</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="black-myth-wukong" data-name="Black Myth: Wukong" data-price="1799">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/2358720/header.jpg" alt="Обкладинка Black Myth: Wukong" loading="lazy" /></div>
+                        <div class="game-info"><h3>Black Myth: Wukong</h3><p>Екшен, пригоди, фентезі</p><strong>₴1 799</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="hades2" data-name="Hades II" data-price="699">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1145350/header.jpg" alt="Обкладинка Hades II" loading="lazy" /></div>
+                        <div class="game-info"><h3>Hades II</h3><p>Roguelike, екшен, міфологія</p><strong>₴699</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="silksong" data-name="Hollow Knight: Silksong" data-price="599">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1030300/header.jpg" alt="Обкладинка Hollow Knight: Silksong" loading="lazy" /></div>
+                        <div class="game-info"><h3>Hollow Knight: Silksong</h3><p>Метроїдванія, екшен, пригоди</p><strong>₴599</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="subnautica" data-name="Subnautica" data-price="499">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/264710/header.jpg" alt="Обкладинка Subnautica" loading="lazy" /></div>
+                        <div class="game-info"><h3>Subnautica</h3><p>Виживання, дослідження, пригоди</p><strong>₴499</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="left4dead2" data-name="Left 4 Dead 2" data-price="195">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/550/header.jpg" alt="Обкладинка Left 4 Dead 2" loading="lazy" /></div>
+                        <div class="game-info"><h3>Left 4 Dead 2</h3><p>Кооператив, зомбі, шутер</p><strong>₴195</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="skyrim" data-name="The Elder Scrolls V: Skyrim Special Edition" data-price="899">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/489830/header.jpg" alt="Обкладинка The Elder Scrolls V: Skyrim Special Edition" loading="lazy" /></div>
+                        <div class="game-info"><h3>The Elder Scrolls V: Skyrim Special Edition</h3><p>RPG, фентезі, відкритий світ</p><strong>₴899</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="outer-wilds" data-name="Outer Wilds" data-price="699">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/753640/header.jpg" alt="Обкладинка Outer Wilds" loading="lazy" /></div>
+                        <div class="game-info"><h3>Outer Wilds</h3><p>Дослідження, пригоди, головоломка</p><strong>₴699</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="mass-effect" data-name="Mass Effect Legendary Edition" data-price="999">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1328670/header.jpg" alt="Обкладинка Mass Effect Legendary Edition" loading="lazy" /></div>
+                        <div class="game-info"><h3>Mass Effect Legendary Edition</h3><p>RPG, наукова фантастика, пригоди</p><strong>₴999</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="factorio" data-name="Factorio" data-price="799">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/427520/header.jpg" alt="Обкладинка Factorio" loading="lazy" /></div>
+                        <div class="game-info"><h3>Factorio</h3><p>Будівництво, автоматизація, стратегія</p><strong>₴799</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="rimworld" data-name="RimWorld" data-price="999">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/294100/header.jpg" alt="Обкладинка RimWorld" loading="lazy" /></div>
+                        <div class="game-info"><h3>RimWorld</h3><p>Колонія, виживання, стратегія</p><strong>₴999</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="civilization6" data-name="Sid Meier's Civilization VI" data-price="699">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/289070/header.jpg" alt="Обкладинка Sid Meier's Civilization VI" loading="lazy" /></div>
+                        <div class="game-info"><h3>Sid Meier's Civilization VI</h3><p>Покрокова стратегія, історія</p><strong>₴699</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="monster-hunter-world" data-name="Monster Hunter: World" data-price="899">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/582010/header.jpg" alt="Обкладинка Monster Hunter: World" loading="lazy" /></div>
+                        <div class="game-info"><h3>Monster Hunter: World</h3><p>Екшен, полювання, пригоди</p><strong>₴899</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="ac-odyssey" data-name="Assassin's Creed Odyssey" data-price="799">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/812140/header.jpg" alt="Обкладинка Assassin's Creed Odyssey" loading="lazy" /></div>
+                        <div class="game-info"><h3>Assassin's Creed Odyssey</h3><p>Екшен, RPG, відкритий світ</p><strong>₴799</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="far-cry-5" data-name="Far Cry 5" data-price="599">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/552520/header.jpg" alt="Обкладинка Far Cry 5" loading="lazy" /></div>
+                        <div class="game-info"><h3>Far Cry 5</h3><p>Шутер, екшен, відкритий світ</p><strong>₴599</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="dishonored2" data-name="Dishonored 2" data-price="699">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/403640/header.jpg" alt="Обкладинка Dishonored 2" loading="lazy" /></div>
+                        <div class="game-info"><h3>Dishonored 2</h3><p>Стелс, екшен, пригоди</p><strong>₴699</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="binding-of-isaac" data-name="The Binding of Isaac: Rebirth" data-price="349">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/250900/header.jpg" alt="Обкладинка The Binding of Isaac: Rebirth" loading="lazy" /></div>
+                        <div class="game-info"><h3>The Binding of Isaac: Rebirth</h3><p>Roguelike, екшен, пригоди</p><strong>₴349</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="dead-cells" data-name="Dead Cells" data-price="499">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/588650/header.jpg" alt="Обкладинка Dead Cells" loading="lazy" /></div>
+                        <div class="game-info"><h3>Dead Cells</h3><p>Roguelike, платформер, екшен</p><strong>₴499</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="slay-the-spire" data-name="Slay the Spire" data-price="399">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/646570/header.jpg" alt="Обкладинка Slay the Spire" loading="lazy" /></div>
+                        <div class="game-info"><h3>Slay the Spire</h3><p>Карткова гра, roguelike, стратегія</p><strong>₴399</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="celeste" data-name="Celeste" data-price="199">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/504230/header.jpg" alt="Обкладинка Celeste" loading="lazy" /></div>
+                        <div class="game-info"><h3>Celeste</h3><p>Платформер, пригоди, сюжет</p><strong>₴199</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="cuphead" data-name="Cuphead" data-price="499">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/268910/header.jpg" alt="Обкладинка Cuphead" loading="lazy" /></div>
+                        <div class="game-info"><h3>Cuphead</h3><p>Платформер, боси, кооператив</p><strong>₴499</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="ori-will-of-the-wisps" data-name="Ori and the Will of the Wisps" data-price="599">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/1057090/header.jpg" alt="Обкладинка Ori and the Will of the Wisps" loading="lazy" /></div>
+                        <div class="game-info"><h3>Ori and the Will of the Wisps</h3><p>Платформер, пригоди, фентезі</p><strong>₴599</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="dont-starve-together" data-name="Don't Starve Together" data-price="149">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/322330/header.jpg" alt="Обкладинка Don't Starve Together" loading="lazy" /></div>
+                        <div class="game-info"><h3>Don't Starve Together</h3><p>Виживання, кооператив, пригоди</p><strong>₴149</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="valheim" data-name="Valheim" data-price="399">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/892970/header.jpg" alt="Обкладинка Valheim" loading="lazy" /></div>
+                        <div class="game-info"><h3>Valheim</h3><p>Виживання, крафтинг, кооператив</p><strong>₴399</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="rust" data-name="Rust" data-price="899">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/252490/header.jpg" alt="Обкладинка Rust" loading="lazy" /></div>
+                        <div class="game-info"><h3>Rust</h3><p>Виживання, мультиплеєр, крафтинг</p><strong>₴899</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="deep-rock-galactic" data-name="Deep Rock Galactic" data-price="499">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/548430/header.jpg" alt="Обкладинка Deep Rock Galactic" loading="lazy" /></div>
+                        <div class="game-info"><h3>Deep Rock Galactic</h3><p>Кооператив, шутер, дослідження</p><strong>₴499</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="payday2" data-name="PAYDAY 2" data-price="299">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/218620/header.jpg" alt="Обкладинка PAYDAY 2" loading="lazy" /></div>
+                        <div class="game-info"><h3>PAYDAY 2</h3><p>Кооператив, екшен, шутер</p><strong>₴299</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="euro-truck-simulator-2" data-name="Euro Truck Simulator 2" data-price="199">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/227300/header.jpg" alt="Обкладинка Euro Truck Simulator 2" loading="lazy" /></div>
+                        <div class="game-info"><h3>Euro Truck Simulator 2</h3><p>Симулятор, вантажівки, подорожі</p><strong>₴199</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="hollow-knight" data-name="Hollow Knight" data-price="299">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/367520/header.jpg" alt="Обкладинка Hollow Knight" loading="lazy" /></div>
+                        <div class="game-info"><h3>Hollow Knight</h3><p>Метроїдванія, екшен, пригоди</p><strong>₴299</strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="discounts">
+                <div class="section-heading"><h2>Ігри зі знижкою</h2></div>
+                <div class="game-grid catalog-grid">
+                    <article class="game-card" data-game-id="portal2" data-name="Portal 2" data-price="39">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/620/header.jpg" alt="Обкладинка Portal 2" loading="lazy" /><span class="game-tag discount">-80%</span></div>
+                        <div class="game-info"><h3>Portal 2</h3><p>Головоломка, пригоди</p><strong>₴39 <del>₴195</del></strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="doom-eternal" data-name="DOOM Eternal" data-price="399">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/782330/header.jpg" alt="Обкладинка DOOM Eternal" loading="lazy" /><span class="game-tag discount">-60%</span></div>
+                        <div class="game-info"><h3>DOOM Eternal</h3><p>Екшен, шутер</p><strong>₴399 <del>₴999</del></strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="no-mans-sky" data-name="No Man's Sky" data-price="599">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/275850/header.jpg" alt="Обкладинка No Man's Sky" loading="lazy" /><span class="game-tag discount">-50%</span></div>
+                        <div class="game-info"><h3>No Man's Sky</h3><p>Дослідження, виживання</p><strong>₴599 <del>₴1 199</del></strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                    <article class="game-card" data-game-id="ac-valhalla" data-name="Assassin's Creed Valhalla" data-price="499">
+                        <div class="game-cover"><img class="game-cover-image" src="https://cdn.akamai.steamstatic.com/steam/apps/2208920/header.jpg" alt="Обкладинка Assassin's Creed Valhalla" loading="lazy" /><span class="game-tag discount">-75%</span></div>
+                        <div class="game-info"><h3>Assassin's Creed Valhalla</h3><p>Пригоди, екшен, відкритий світ</p><strong>₴499 <del>₴1 999</del></strong><button class="add-to-cart" data-add-to-cart>До кошика</button></div>
+                    </article>
+                </div>
+            </section>
+
+            <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+                <div class="cart-dialog-header">
+                    <h2 id="cart-title">Кошик</h2>
+                    <button
+                        class="cart-close"
+                        id="close-cart"
+                        type="button"
+                        aria-label="Закрити кошик">
+                        ×
+                    </button>
+                </div>
+                <div class="cart-dialog-actions">
+                    <button class="clear-cart" id="clear-cart" type="button">Очистити кошик</button>
+                </div>
+                <ul class="cart-items" id="cart-items" aria-live="polite">
+                    <li class="cart-empty">Кошик порожній — додайте гру з каталогу.</li>
+                </ul>
+                <div class="cart-total">
+                    <span>Разом:</span>
+                    <strong id="cart-total">₴0</strong>
+                </div>
+            </dialog>
+
+            <section class="section" id="categories">
+                <div class="section-heading">
+                    <h2>Оберіть за жанром</h2>
+                    <button class="category-reset" id="clear-category-filter" type="button" hidden>
+                        Показати всі ігри
+                    </button>
+                </div>
+                <div class="category-grid">
+                    <button class="category category-action" type="button" data-category-filter="action" aria-pressed="false"><span>Екшен</span></button>
+                    <button class="category category-rpg" type="button" data-category-filter="rpg" aria-pressed="false"><span>Рольові ігри</span></button>
+                    <button class="category category-strategy" type="button" data-category-filter="strategy" aria-pressed="false"><span>Стратегії</span></button>
+                    <button class="category category-adventure" type="button" data-category-filter="adventure" aria-pressed="false"><span>Пригоди</span></button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <img src="images/Steam-Logo-2002-presente-removebg-preview.png" alt="Steam" />
+                    <p>© 2026 Valve Corporation. Усі права захищені.</p>
+                </div>
+                <div class="footer-links">
+                    <div>
+                        <h3>Steam</h3>
+                        <a href="about.html">Про Steam</a><a href="https://store.steampowered.com/about/" target="_blank" rel="noopener noreferrer">Завантажити Steam</a
+                        ><a href="support.html">Підтримка</a>
+                    </div>
+                    <div>
+                        <h3>Valve</h3>
+                        <a href="#">Про Valve</a><a href="#">Вакансії</a><a href="#">Обладнання</a>
+                    </div>
+                    <div>
+                        <h3>Юридична інформація</h3>
+                        <a href="#">Приватність</a><a href="#">Юридична інформація</a
+                        ><a href="#">Cookie</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
     </body>
 </html>
